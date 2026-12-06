@@ -48,7 +48,7 @@
     <gherkin>The When names the dialog or the visible text, not the coordinate.</gherkin>
   </mode>
   <forbidden>
-    <rule>Do not click captcha image grids, use captcha audio, or call a captcha-breaking service.</rule>
+    <rule>Do not click captcha image grids or use captcha audio or vision. A solver service runs only through witness-captcha, under the environment policy.</rule>
     <rule>On production readonly, do not confirm purchase, delete, or publish, including in an OS dialog.</rule>
     <rule>Do not type a secret with type_text in order to store it.</rule>
     <rule>Do not invent a click the OCR did not show.</rule>

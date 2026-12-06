@@ -47,7 +47,7 @@ description: Discover the repo, write witness.config.json, and continue the requ
       <doc-ref id="api-testing"/>
     </phase>
     <phase id="captcha-sessions-actors">
-      <instruction>Keep captcha defaults from the template: test keys on local and staging, human on production. Do not ask which origins persist. persist stays false until a login is observed. Do not ask for account ids until a flow names two actors. Never store passwords.</instruction>
+      <instruction>Keep captcha defaults from the template: test_keys then human then block on local and staging, human then block on production. Never write solver_service: only a person adds it to the policy. Do not ask which origins persist. persist stays false until a login is observed. Do not ask for account ids until a flow names two actors. Never store passwords.</instruction>
       <ref path="../witness/references/captcha.md"/>
       <ref path="../witness/references/sessions.md"/>
       <ref path="../witness/references/actors.md"/>

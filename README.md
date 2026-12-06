@@ -29,7 +29,7 @@ flowchart TD
     write[Turns those steps into a scenario you can read]
     rerun[Replays the same steps on desktop tablet or phone]
     wall{The journey hits a wall}
-    testCaptcha[In QA uses the official captcha test mode]
+    testCaptcha[In QA uses the captcha test keys your policy allows]
     youOnce[In production asks you to solve the challenge once]
     reuse[Keeps that session so the suite does not repeat it]
     twoPeople[Runs buyer and seller in separate browsers]
@@ -64,15 +64,16 @@ flowchart TD
   diff --> scope
 ```
 
-On an anti-bot wall, `/witness:captcha` detects the provider and **resolves** it. It does not solve image puzzles.
+On an anti-bot wall, `/witness:captcha` detects the provider and **resolves** it by the strategy order of the environment policy, never by the agent's choice. It does not solve image puzzles: no vision, no tile clicks, no audio.
 
-| Environment | Resolution |
-|-------------|------------|
-| local / staging `strategy: test` | Official provider test keys already configured in the app |
-| `strategy: mock` | Documented mock or `oracle.network`; never a silent bypass on readonly production |
-| persisted site + `reuseAcrossRuns` | Reload `storageState` or Chromium profile; skip a repeat human gate |
-| production `strategy: human` | Pause, user completes the challenge in the live browser, Witness resumes |
-| timeout or interactive puzzle | Run `blocked`; classification `captcha_unresolved` |
+| Strategy (in policy order) | What it does |
+|----------------------------|--------------|
+| `test_keys` | The provider test keys, or the app's own documented test bypass, already configured on the site or environment |
+| `solver_service` | A third-party solving service. Only when the policy lists that domain, the key sits in the vault (never in a file or prompt), the cost fits the limit, and one audit event is written per resolution |
+| `human` | Pause, the person completes the challenge in the live browser, Witness resumes |
+| `block` | Stop and report: run `blocked`, classification `captcha_unresolved` |
+
+The order lives in `captcha.environments.{env}.strategies` of `witness.config.json` (or in the host runtime policy). The template uses `test_keys`, `human`, `block` on `local` and `staging`, and `human`, `block` on `production`. A person adds `solver_service`; `/witness:init` never does. Token injection is only the delivery step of `test_keys` or an authorized `solver_service`, never a strategy. A persisted site session (`reuseAcrossRuns`) is not a strategy either: a valid login means the gate does not appear.
 
 If the widget is shown and the API still accepts the request without server-side token validation, debug classifies `security_regression`.
 
@@ -86,7 +87,7 @@ If the widget is shown and the API still accepts the request without server-side
 | `.witness/runs/*/result.json` | Pass, fail, or blocked; **evidence** required on pass and fail |
 | `.witness/runs/*/suite.json` | Unit, integration, mutation, or e2e command; **pass** only with exit code 0 and a quoted runner excerpt |
 | `.witness/runs/*/failure.json` | Classification and `firstDivergence` (`ui`, `network`, or `captcha`) |
-| `.witness/runs/*/captcha-state.json` | Provider, mode, status, confidence; no raw token in the flow |
+| `.witness/runs/*/captcha-state.json` | Provider, mode, status, confidence, and the `witness.captcha.resolved` event; no raw token in the flow |
 | `.witness/sessions/` | Cookies, `localStorage`, session sidecar, or Chromium profile per site or account |
 | `.witness/runs/*/actors/*/result.json` | One result per account when the flow declares `actors` |
 | `.witness/runs/*/har-report.json` | Network entries vs `oracle.network`; mismatches first in HAR report |
@@ -106,7 +107,7 @@ Templates and JSON Schemas live under `templates/`. Official doc URLs the agent 
 | `/witness:mission` | Business goal to flow; feature only if `expect` passed |
 | `/witness:run` | Execute steps in order; `@critical` and `@smoke` filter |
 | `/witness:suite` | Run the project's own unit, integration, mutation, or e2e command and quote its output |
-| `/witness:captcha` | Detect anti-bot; test keys, session, or human gate |
+| `/witness:captcha` | Detect anti-bot; resolve by the environment policy: test keys, authorized solver service, human gate, or block |
 | `/witness:repro` | Jam URL or narrative. On the machine when computer-control is connected; otherwise Playwright |
 | `/witness:debug` | Write `failure.json` |
 | `/witness:heal` | Change `action.names` only; log in `healing.json` |
@@ -135,7 +136,7 @@ Two accounts never share one browser context. A flow with `actors` runs one sub-
 - Never invent a step that is not in the flow JSON.
 - Never heal `expect` or Gherkin `Then`.
 - Never write secrets, cookies, tokens, or passwords into flow JSON, features, or config. Accounts point at session paths only.
-- Never click captcha image grids or call a captcha-breaking service.
+- Never click captcha image grids or use vision, coordinates, or audio on a challenge. A solver service runs only when the environment policy lists that domain, with its key in the vault, within a cost limit, and with an audit event.
 - Production `readonly`: no purchase, delete, or publish.
 
 ## Host setup
@@ -156,7 +157,7 @@ Lightpanda stays off until you accept it. One `lightpanda serve` is one browser,
 
 ## Install
 
-The plugin is this repository. Version `0.2.0` is in [`VERSION`](VERSION). License: [MIT](LICENSE). Privacy: [PRIVACY.md](PRIVACY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+The plugin is this repository. Version `0.2.1` is in [`VERSION`](VERSION). License: [MIT](LICENSE). Privacy: [PRIVACY.md](PRIVACY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Cursor
 
