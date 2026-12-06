@@ -40,7 +40,7 @@ description: Jam URL or narrative reproduced on the machine when computer-contro
     <rule id="no-secrets">Never write secrets into flow JSON or .feature files.</rule>
     <rule id="no-heal-expect">Never change expect or Then.</rule>
     <rule id="evidence">Document the OCR quote or the snapshot quote in result.json. A screenshot path alone is not a pass.</rule>
-    <rule id="no-captcha-grid">Do not click captcha image grids or call a captcha-breaking service, including with click_screen.</rule>
+    <rule id="no-captcha-grid">Do not click captcha image grids or use captcha audio or vision, including with click_screen. A solver service runs only through witness-captcha, under the environment policy.</rule>
     <rule id="no-invent">Never add a step not observed during repro.</rule>
   </rules>
   <done>Explicit repro conclusion and run artifacts.</done>

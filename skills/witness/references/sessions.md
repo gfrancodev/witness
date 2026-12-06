@@ -42,7 +42,7 @@
     <step site="site id" hop="id returnTo capture snapshot|http"/>
   </flow-fields>
   <captcha-link>
-    <ref path="./captcha.md">resolveCaptcha mode session uses this site storage</ref>
+    <ref path="./captcha.md">A stored session is not a captcha strategy. Load it first; a valid login means the gate does not appear. A token from a session is never delivered to a gate.</ref>
   </captcha-link>
   <rules>
     <rule id="no-secrets">Only paths in JSON; never token or storage payload in artifacts except storageState files under .witness/sessions/</rule>

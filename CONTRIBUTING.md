@@ -18,7 +18,7 @@ Open an issue before a large change to the contract (`flow` JSON, `result.json`,
 - Never mark `pass` without evidence: a snapshot quote, or an OCR quote on a machine proof.
 - Never invent a step that was not observed.
 - Never write secrets, cookies, tokens, or passwords into skills, flows, features, or config.
-- Never click captcha image grids or call a captcha-breaking service.
+- Never click captcha image grids or use vision, coordinates, or audio on a challenge. A solver service is the environment policy's call: only a listed domain, a vault reference for the key, a cost limit, and an audit event per resolution. A skill never chooses or widens the strategy order.
 - Production `readonly`: no purchase, delete, or publish.
 - Do not add application code, a Go module, or a shipped binary. The package check fails if those appear under `dist/plugin`.
 

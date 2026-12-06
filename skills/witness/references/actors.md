@@ -32,7 +32,7 @@
     <field name="actors">array id status resultRef path to actor result.json</field>
   </result-fields>
   <captcha>
-    <rule>Human gate per actor; readonly production applies to all actors</rule>
+    <rule>Each actor follows the environment policy order; a human gate is per actor; readonly production applies to all actors</rule>
   </captcha>
   <rules>
     <rule id="no-secrets">Never store passwords in witness.config.json flows or features</rule>

@@ -83,7 +83,7 @@
   </lightpanda>
   <captcha-providers>
     <doc id="turnstile-testing" href="https://developers.cloudflare.com/turnstile/troubleshooting/testing/">
-      <use-when>Official Turnstile test sitekeys and secrets; pass fail interactive scenarios; captcha.md resolveCaptcha official-test.</use-when>
+      <use-when>Official Turnstile test sitekeys and secrets; pass fail interactive scenarios; captcha.md test_keys strategy.</use-when>
     </doc>
     <doc id="turnstile-server-validation" href="https://developers.cloudflare.com/turnstile/get-started/server-side-validation/">
       <use-when>Mandatory siteverify; token single-use 300s; security-oracle in captcha.md.</use-when>

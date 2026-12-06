@@ -13,7 +13,7 @@ Plugin de QA para Cursor, Claude e Codex. **JSON** guarda páginas, locators e o
 - `/witness:mission`  missão de negócio → fluxo (+ feature se passou)
 - `/witness:run`  executar `steps` na ordem; `@critical` filtra
 - `/witness:suite`  rodar o comando de unit, integration, mutation ou e2e que o projeto já tem
-- `/witness:captcha`  detectar anti-bot; test keys, sessão ou human gate
+- `/witness:captcha`  detectar anti-bot; resolver pela política do ambiente: test keys, solver autorizado, human gate ou block
 - `/witness:repro`  Jam URL ou relato; na máquina se o computer-control estiver conectado
 - `/witness:debug`  `failure.json`
 - `/witness:heal`  só `action.names` + `healing.json`
