@@ -53,4 +53,20 @@ if grep -R "go build" "$OUT/skills" "$OUT/agents" >/dev/null; then
   echo "skills still mention go build" >&2
   exit 1
 fi
+CAPTCHA_FILES=(
+  "$OUT/skills/witness-captcha/SKILL.md"
+  "$OUT/skills/witness/references/captcha.md"
+)
+for strategy in test_keys solver_service human block; do
+  for file in "${CAPTCHA_FILES[@]}"; do
+    if ! grep -q "$strategy" "$file"; then
+      echo "captcha: $file does not describe the $strategy strategy" >&2
+      exit 1
+    fi
+  done
+done
+if grep -nE 'strategy id="(vision|coordinates|audio|third-party|token-inject)"|mode id="auto-(vision|audio)"|forbidden-vision|no-solveCaptcha' "${CAPTCHA_FILES[@]}"; then
+  echo "captcha: a removed strategy or rule is back" >&2
+  exit 1
+fi
 echo "test-plugin-package: ok"
