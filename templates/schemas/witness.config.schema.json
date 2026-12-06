@@ -94,7 +94,40 @@
           "additionalProperties": {
             "type": "object",
             "properties": {
-              "strategy": { "enum": ["test", "human", "mock"] }
+              "strategies": {
+                "type": "array",
+                "items": {
+                  "enum": ["test_keys", "solver_service", "human", "block"]
+                },
+                "uniqueItems": true
+              },
+              "solverService": {
+                "type": "object",
+                "required": ["domains", "vaultRef", "costLimit"],
+                "properties": {
+                  "domains": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1
+                  },
+                  "vaultRef": { "type": "string", "pattern": "^vault://.+" },
+                  "costLimit": {
+                    "type": "object",
+                    "required": ["perResolution", "perDay"],
+                    "properties": {
+                      "perResolution": { "type": "number", "minimum": 0 },
+                      "perDay": { "type": "number", "minimum": 0 }
+                    }
+                  },
+                  "maxAttempts": { "type": "integer", "minimum": 1 },
+                  "timeoutSeconds": { "type": "integer", "minimum": 1 }
+                }
+              },
+              "strategy": {
+                "enum": ["test", "human", "mock"],
+                "deprecated": true,
+                "description": "Legacy single strategy. Read as test_keys then block, or human then block. Use strategies."
+              }
             }
           }
         },

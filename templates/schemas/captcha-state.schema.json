@@ -14,7 +14,7 @@
       "enum": ["checkbox", "invisible", "interactive", "passive", "unknown"]
     },
     "status": {
-      "enum": ["detected", "pending", "solved", "failed", "expired"]
+      "enum": ["detected", "pending", "solving", "solved", "failed", "expired"]
     },
     "siteKey": { "type": "string" },
     "iframe": { "type": "string" },
@@ -32,10 +32,20 @@
     "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
     "resolution": {
       "type": "object",
+      "required": ["event", "environment", "domain", "strategy", "result"],
       "properties": {
-        "mode": {
-          "enum": ["official-test", "mock", "human", "session"]
+        "event": { "const": "witness.captcha.resolved" },
+        "environment": { "type": "string" },
+        "domain": { "type": "string" },
+        "strategy": {
+          "enum": ["test_keys", "solver_service", "human", "block"]
         },
+        "provider": {
+          "enum": ["recaptcha", "hcaptcha", "turnstile", "custom", "unknown"]
+        },
+        "solverService": { "type": "string" },
+        "cost": { "type": "number", "minimum": 0 },
+        "result": { "enum": ["solved", "failed", "expired", "blocked"] },
         "durationMs": { "type": "integer", "minimum": 0 }
       }
     }

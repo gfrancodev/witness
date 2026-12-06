@@ -89,9 +89,9 @@
       "providers": ["turnstile", "recaptcha", "hcaptcha", "generic"]
     },
     "environments": {
-      "local": { "strategy": "test" },
-      "staging": { "strategy": "test" },
-      "production": { "strategy": "human" }
+      "local": { "strategies": ["test_keys", "human", "block"] },
+      "staging": { "strategies": ["test_keys", "human", "block"] },
+      "production": { "strategies": ["human", "block"] }
     },
     "behavior": {
       "unknownCaptcha": { "action": "pause" },
