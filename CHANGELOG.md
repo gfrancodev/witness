@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1
+
+Captcha resolution follows the environment policy, and Witness stops short of solving puzzles.
+
+- `/witness:captcha` and `references/captcha.md` describe one rule: the environment policy sets the strategy order (`test_keys`, `solver_service`, `human`, `block`), never the agent.
+- `solver_service` runs only when the policy lists the domain, the key is a vault reference, the cost fits the limit, and one `witness.captcha.resolved` event is written. Otherwise the next strategy runs.
+- Removed: vision, coordinate, and audio solving, silent bypass, token replay, and token injection as a strategy of its own. Injection stays only as the delivery step of `test_keys` or an authorized `solver_service`.
+- `witness.config.json`: `captcha.environments.{env}.strategies` replaces `strategy`. The old value is still read (`test` and `mock` as `test_keys`, `human` as `human`, each followed by `block`). `captcha.solver.*`, `maxSolveAttempts`, and `storeTokens` are gone.
+- `captcha-state.json` records the resolution event and accepts the `solving` status.
+- The package test fails if a removed strategy comes back.
+
 ## 0.2.0
 
 Witness reads the repository and acts, and it can prove the layers under the browser journey.
